@@ -3,11 +3,89 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Protótipo | Julia Reis</title>
+<title>MR. CLARK | Loja E-commerce — Julia Reis</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#080808;color:#f5f5f5;font-family:Arial,sans-serif;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center}
-main{padding:40px 24px;max-width:760px}h1{font-family:Georgia,serif;font-weight:400;letter-spacing:.12em;text-transform:uppercase}p{color:#aaa;line-height:1.7}a{color:#fff;text-decoration:none;border-bottom:1px solid #777;padding-bottom:4px}
+:root{--bg:#080808;--panel:#151311;--cream:#eee5d5;--muted:#b9b0a3;--red:#9e1b24;--line:#50463d}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--cream);font-family:Arial,Helvetica,sans-serif}
+a{color:inherit;text-decoration:none}
+.topline{padding:9px 18px;text-align:center;background:#171615;color:#ddd;font-size:11px;letter-spacing:.12em}
+header{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:20px clamp(20px,6vw,90px);border-bottom:1px solid #39332e}
+.brand{font-family:Georgia,serif;text-align:center;letter-spacing:.35em;line-height:1.05;font-size:13px;white-space:nowrap}
+.brand strong{display:block;font-size:42px;letter-spacing:-.12em;font-weight:400;margin-bottom:6px}
+nav{display:flex;gap:clamp(14px,3vw,42px);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#ddd}
+nav a:hover,.cta:hover{color:#fff}
+.hero{min-height:540px;display:grid;grid-template-columns:1fr 1.15fr;background:linear-gradient(90deg,#080808 0%,#17120f 48%,#080808 100%);overflow:hidden}
+.hero-copy{align-self:center;padding:70px clamp(24px,8vw,120px)}
+.eyebrow{font-size:11px;letter-spacing:.38em;text-transform:uppercase;color:#d7c5a6}
+h1{font:italic clamp(48px,7vw,92px)/.95 Georgia,serif;margin:22px 0;color:#f2e8d8}
+.hero-copy p{max-width:420px;color:#c8bfb2;line-height:1.8;font-size:14px}
+.cta{display:inline-block;margin-top:22px;border:1px solid #b9a88f;padding:14px 24px;font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+.hero-photo{min-height:540px;background:#211a14;position:relative}
+.hero-photo img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:center 28%;opacity:.93}
+.benefits{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line);padding:24px clamp(18px,6vw,80px);gap:18px;text-align:center}
+.benefits div{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#ddd}
+.benefits span{display:block;color:#aa9d8d;font-size:10px;letter-spacing:.04em;margin-top:7px;text-transform:none}
+section{padding:64px clamp(20px,6vw,90px)}
+.section-head{text-align:center;margin-bottom:30px}
+.section-head small{font-size:10px;letter-spacing:.38em;color:#c6b59a}
+h2{font:normal clamp(28px,4vw,44px) Georgia,serif;margin:12px 0}
+.categories,.products{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.category{min-height:190px;position:relative;background:#1b1714;overflow:hidden;border:1px solid #403831}
+.category img,.product img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.category:hover img,.product:hover img{transform:scale(1.04)}
+.category img{position:absolute;inset:0;opacity:.68}
+.category b{position:absolute;bottom:20px;left:20px;font:26px Georgia,serif}
+.product{background:#121110;border:1px solid #312b26;padding-bottom:16px}
+.product a{display:block;overflow:hidden;aspect-ratio:4/5;background:#211e1a}
+.product img{height:100%}
+.product h3{font:19px Georgia,serif;margin:15px 14px 6px}
+.product p{margin:0 14px;color:#a99e91;font-size:11px;letter-spacing:.08em}
+.about{background:#11100f;text-align:center}
+.about p{max-width:700px;margin:18px auto 0;color:#c4b9ac;line-height:1.9;font-size:14px}
+footer{border-top:1px solid var(--line);padding:32px 20px;text-align:center;color:#9e958a;font-size:10px;letter-spacing:.15em}
+.back{display:inline-block;margin-top:18px;color:#eee;border-bottom:1px solid #82786b;padding-bottom:4px}
+@media(max-width:760px){header{flex-direction:column}nav{flex-wrap:wrap;justify-content:center}.hero{grid-template-columns:1fr}.hero-copy{padding:54px 28px 36px}.hero-photo{min-height:390px}.benefits{grid-template-columns:repeat(2,1fr)}.categories,.products{grid-template-columns:repeat(2,1fr)}section{padding:48px 18px}.category{min-height:150px}}
 </style>
 </head>
-<body><main><h1>Protótipo</h1><p>Esta seção do portfólio está sendo organizada. Os projetos e imagens serão adicionados aqui por etapas.</p><a href="index.html">Voltar à capa</a></main></body>
+<body>
+<div class="topline">MR. CLARK · ESTILO, CONFORTO E IDENTIDADE</div>
+<header>
+<a class="brand" href="index.html"><strong>MC</strong>MR. CLARK</a>
+<nav aria-label="Navegação principal"><a href="#colecao">Coleção</a><a href="#categorias">Categorias</a><a href="#destaques">Destaques</a><a href="#marca">A marca</a></nav>
+</header>
+<main>
+<section class="hero" id="colecao" style="padding:0">
+<div class="hero-copy">
+<div class="eyebrow">Coleção em destaque</div>
+<h1>Sex Appeal</h1>
+<p>Conforto que acompanha o seu dia. Uma proposta de moda íntima masculina que une design, qualidade e atitude em peças pensadas para a rotina.</p>
+<a class="cta" href="#destaques">Conheça a coleção</a>
+</div>
+<div class="hero-photo"><img src="ebig1.jpeg" alt="Imagem editorial da coleção MR. CLARK"></div>
+</section>
+<div class="benefits"><div>Conforto premium<span>Bem-estar em todos os momentos</span></div><div>Tecidos selecionados<span>Toque agradável e respirabilidade</span></div><div>Design sofisticado<span>Modelagens contemporâneas</span></div><div>Identidade própria<span>Estilo em cada detalhe</span></div></div>
+<section id="categorias">
+<div class="section-head"><small>EXPLORE A MR. CLARK</small><h2>Categorias</h2></div>
+<div class="categories">
+<a class="category" href="#destaques"><img src="e1.jpeg" alt=""><b>Cuecas</b></a>
+<a class="category" href="#destaques"><img src="e3.jpeg" alt=""><b>Pijamas</b></a>
+<a class="category" href="#destaques"><img src="e5.jpeg" alt=""><b>Básicos</b></a>
+<a class="category" href="#marca"><img src="e7.jpeg" alt=""><b>Estilo</b></a>
+</div>
+</section>
+<section id="destaques">
+<div class="section-head"><small>SELEÇÃO EDITORIAL</small><h2>Destaques da coleção</h2></div>
+<div class="products">
+<article class="product"><a href="e1.jpeg" target="_blank"><img src="e1.jpeg" alt="Editorial MR. CLARK 1"></a><h3>Essenciais</h3><p>CONFORTO PARA TODOS OS DIAS</p></article>
+<article class="product"><a href="e2.jpeg" target="_blank"><img src="e2.jpeg" alt="Editorial MR. CLARK 2"></a><h3>Atitude</h3><p>DESIGN E IDENTIDADE</p></article>
+<article class="product"><a href="e3.jpeg" target="_blank"><img src="e3.jpeg" alt="Editorial MR. CLARK 3"></a><h3>Bem-estar</h3><p>LEVEZA EM CADA DETALHE</p></article>
+<article class="product"><a href="e4.jpeg" target="_blank"><img src="e4.jpeg" alt="Editorial MR. CLARK 4"></a><h3>Versatilidade</h3><p>ESTILO QUE ACOMPANHA</p></article>
+</div>
+</section>
+<section class="about" id="marca"><div class="section-head"><small>IDENTIDADE MR. CLARK</small><h2>Mais que vestir. Expressar.</h2></div><p>A MR. CLARK propõe uma experiência de moda masculina guiada por conforto, estilo e autenticidade. A coleção Sex Appeal traduz uma masculinidade contemporânea, valorizando diferentes formas de viver e expressar a própria identidade.</p></section>
+</main>
+<footer>PROJETO DE E-COMMERCE · DESENVOLVIMENTO CONCEITUAL DE MARCA<br><a class="back" href="index.html">Voltar ao portfólio de Julia Reis</a></footer>
+</body>
 </html>
