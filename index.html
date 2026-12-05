@@ -1,40 +1,68 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Julia Reis | Portfólio</title>
-<style>
-*{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;background:#000}
-.cover{position:relative;width:100%;min-height:100svh;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#000}
-.cover img{display:block;width:100%;height:100svh;object-fit:contain;object-position:center}
-.hotspot{position:absolute;top:68%;height:14%;display:block;z-index:2}
-.hotspot:focus-visible{outline:2px solid #fff;outline-offset:3px}
-.h1{left:4.8%;width:12.1%}
-.h2{left:17%;width:12.2%}
-.h3{left:29.2%;width:10.1%}
-.h4{left:39.4%;width:17.2%}
-.h5{left:56.7%;width:14.2%}
-.h6{left:71%;width:14.2%}
-.h7{left:85.3%;width:10.2%}
-@media(max-width:700px){
- .cover{min-height:100svh}
- .cover img{height:auto;width:100%;min-height:100svh;object-fit:contain}
- .hotspot{top:68%;height:14%}
-}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#000000">
+  <title>Julia Reis | Portfólio</title>
+  <style>
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;background:#000}
+    body{margin:0;background:#000;color:#eee;font-family:Arial,Helvetica,sans-serif}
+    .cover{width:100%;height:100svh;min-height:520px;background:#000;display:flex;align-items:center;justify-content:center;overflow:hidden}
+    .cover img{display:block;width:100%;height:100%;object-fit:contain;object-position:center}
+    .work{width:100%;background:#242321}
+    .work-frame{display:block;width:100%;height:100vh;border:0;background:#242321}
+    .more{padding:58px 5vw 72px;background:#090909}
+    .more h1{margin:0 0 30px;text-align:center;font:400 clamp(20px,3vw,30px)/1.3 Georgia,serif;letter-spacing:.16em;text-transform:uppercase}
+    .project-links{width:min(1100px,100%);margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #625b52;border-left:1px solid #625b52}
+    .project-links a{min-height:92px;padding:22px 16px;display:flex;align-items:center;justify-content:center;text-align:center;color:#eee9e1;text-decoration:none;text-transform:uppercase;letter-spacing:.08em;font:400 13px/1.5 Georgia,serif;border-right:1px solid #625b52;border-bottom:1px solid #625b52;transition:background .2s,color .2s}
+    .project-links a:hover,.project-links a:focus-visible{background:#242321;color:#fff}
+    @media(max-width:700px){.cover{min-height:100svh}.cover img{width:100%;height:100%;object-fit:contain}.more{padding:42px 4vw 56px}.project-links{grid-template-columns:repeat(2,minmax(0,1fr))}.project-links a{min-height:82px;padding:16px 10px;font-size:11px}}
+  </style>
 </head>
 <body>
-<main class="cover" aria-label="Portfólio de Julia Reis">
-<img src="Portf%C3%B3lio%20Julia%20Reis_%20O%20Corvo.png" alt="Portfólio Julia Reis, capa em preto e branco">
-<a class="hotspot h1" href="producao-moda.html" aria-label="Produção de Moda e Shoot"></a>
-<a class="hotspot h2" href="styling-catalogos.html" aria-label="Criação de Styling para Catálogos"></a>
-<a class="hotspot h3" href="fashion-film.html" aria-label="Fashion Film"></a>
-<a class="hotspot h4" href="prototipo.html" aria-label="Protótipo de uma marca e-commerce"></a>
-<a class="hotspot h5" href="croquis-autorais.html" aria-label="Criação de croquis autorais"></a>
-<a class="hotspot h6" href="o-corvo.html" aria-label="O Corvo, editorial do TCC"></a>
-<a class="hotspot h7" href="absono.html" aria-label="Projeto autoral de fotografias Absono"></a>
-</main>
+  <main>
+    <section class="cover" aria-label="Capa do portfólio">
+      <img src="julia.jpeg" alt="Julia Reis">
+    </section>
+    <section class="work" aria-label="Editorial e Produção de Moda e Shooting">
+      <iframe id="production" class="work-frame" src="producao-moda.html" title="Editorial, Produção de Moda e Shooting" loading="eager"></iframe>
+    </section>
+    <section class="more" aria-labelledby="more-title">
+      <h1 id="more-title">Outros projetos</h1>
+      <nav class="project-links" aria-label="Outros projetos do portfólio">
+        <a href="catalogo.html">Criação de Styling para Catálogos</a>
+        <a href="fashion-film.html">Fashion Film</a>
+        <a href="prototipo.html">Protótipo de Marca E-commerce</a>
+        <a href="croquis.html">Croquis Autorais</a>
+        <a href="editorial.html">O Corvo — Editorial do TCC</a>
+        <a href="absono.html">Projeto Autoral Absono</a>
+      </nav>
+    </section>
+  </main>
+  <script>
+    (function(){
+      var frame=document.getElementById("production");
+      function resizeFrame(){
+        try{
+          var doc=frame.contentDocument||frame.contentWindow.document;
+          var h=Math.max(doc.body.scrollHeight,doc.documentElement.scrollHeight);
+          frame.style.height=h+"px";
+        }catch(e){}
+      }
+      frame.addEventListener("load",function(){
+        resizeFrame();
+        setTimeout(resizeFrame,500);
+        setTimeout(resizeFrame,1600);
+        try{
+          var doc=frame.contentDocument||frame.contentWindow.document;
+          Array.prototype.forEach.call(doc.images,function(img){img.addEventListener("load",resizeFrame);});
+          if(window.ResizeObserver){new ResizeObserver(resizeFrame).observe(doc.body);}
+        }catch(e){}
+      });
+      window.addEventListener("resize",resizeFrame);
+    })();
+  </script>
 </body>
 </html>
